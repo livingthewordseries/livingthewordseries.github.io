@@ -21,6 +21,7 @@ main{max-width:960px;margin:0 auto;padding:32px 16px}
 .btn{display:inline-block;margin:0 8px 10px 0;padding:10px 18px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none}
 .btn.off{background:#bbb4a6;cursor:default}
 img.cover{padding:0;height:auto;align-self:start}
+.key,.verse{font-style:italic;color:var(--accent)}.key{font-size:1.2rem}
 footer{text-align:center;color:var(--soft);padding:32px 16px;font-size:.9rem}
 </style>
 </head>
@@ -35,24 +36,208 @@ const COMMENT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScunf_2FBCmOE8svm
 const BOOKS = [
   // To release a book: upload "Title v1.pdf", "Title v1.epub" and "Title.jpg" beside this file,
   // then set ready:true and cover:"Title.jpg".
-  {title:"Daddy God", sub:"Discovering the Beauty, Love and Majesty of Our Father", ready:true, version:"1", cover:"Daddy God.jpg",
-   about:"This book shows the Father as Jesus knows Him. It is an invitation to call Him Abba without losing sight of His greatness, and to live at home with Him every day.", changes:["Version 1: first online release (trial)"]},
-  {title:"Jesus Is Lord", sub:"Understanding the Deity, Lordship and Supremacy of Jesus Christ", ready:false, version:"1", cover:"", changes:[]},
-  {title:"Righteous by Grace", sub:"Understanding and Enjoying the Gift of Righteousness", ready:false, version:"1", cover:"", changes:[]},
-  {title:"I Am", sub:"Living from Who We Are in Christ", ready:false, version:"1", cover:"", changes:[]},
-  {title:"Ever-Present Helper", sub:"The Person, Presence and Ministry of the Holy Spirit", ready:false, version:"1", cover:"", changes:[]},
-  {title:"The Word", sub:"Building a Life Governed by the Word of God", ready:false, version:"1", cover:"", changes:[]},
-  {title:"Faith", sub:"Understanding and Living by the Principles of Biblical Faith", ready:false, version:"1", cover:"", changes:[]},
-  {title:"The Name of Jesus", sub:"Its Authority, Power and Practical Implications for the Believer", ready:false, version:"1", cover:"", changes:[]},
-  {title:"Praying the Word", sub:"Building a Life of Effective Prayer Through God’s Word and the Spirit", ready:false, version:"1", cover:"", changes:[]},
-  {title:"Living Proof", sub:"How the Fruit of the Spirit Shows Christ’s Life in Us", ready:false, version:"1", cover:"", changes:[]},
-  {title:"Carry With You Words", sub:"The Power of Words, Speaking the Word and Resisting Contrary Words", ready:false, version:"1", cover:"", changes:[]}
+  {issue:1, title:"Daddy God", sub:"Discovering the Beauty, Love and Majesty of Our Father", ready:true, version:"1", cover:"Daddy God.jpg",
+   key:"The Almighty God is our Father, and He has made us His children.",
+   about:[
+    "Who is the God we pray to, and how does He feel about us? Some picture a distant judge. Others find the word “father” hard, because an earthly father was absent or harsh. How we see Him shapes how we pray, how we face each day and how we treat others.",
+    "This book shows the Father as Jesus knows Him. He measured the heavens with His hand and calls every star by name, yet He is merciful and gracious, gives every good gift and never takes the child. He runs to His children, calls them beloved and places in their hearts the cry “Abba, Father.”",
+    "It is an invitation to call Him Abba without losing sight of His greatness, and to live at home with Him every day."],
+   verse:"Behold what manner of love the Father has bestowed on us.",
+   changes:["Version 1: first online release (trial)"]},
+  {issue:2, title:"Jesus Is Lord", sub:"Understanding the Deity, Lordship and Supremacy of Jesus Christ", ready:false, version:"1", cover:"",
+   key:"Jesus Christ is the eternal Son of God, fully God and fully man, Lord over all.",
+   about:[
+    "“But who do you say that I am?” Jesus asked His disciples this question, and every person still has to answer it. Some said He was a prophet. Others said He was a great teacher. The answer matters more than any other we will ever give, because everything we believe as Christians rests on who He is.",
+    "This book shows Jesus as Scripture reveals Him: the Word who was with God and was God, the image of the invisible God, the Creator who holds all things together. It follows Him from eternity to Bethlehem, through the cross and the empty tomb, to the throne where He reigns far above all.",
+    "It is an invitation to say with Thomas, “My Lord and my God,” and to live every day under His good and gracious reign."],
+   verse:"Jesus Christ is Lord, to the glory of God the Father.",
+   changes:[]},
+  {issue:3, title:"Righteous by Grace", sub:"Understanding and Enjoying the Gift of Righteousness", ready:false, version:"1", cover:"",
+   key:"In Christ, we have become the righteousness of God.",
+   about:[
+    "How does God see us today? Many believers answer by looking at the week they have had. When it has gone well, they feel right with God. When it has not, they feel that He has stepped back. The gospel gives a better answer: God sees us in His Son.",
+    "This book shows righteousness as the gift it is. It follows the story from the garden, where Adam hid and God came seeking, to the cross, where Jesus took our sin and gave us His own standing before the Father. We are justified freely, already forgiven, and free from condemnation. Good works flow from the gift we have received.",
+    "It is an invitation to lay down all striving, to receive what God has given, and to reign in life through Jesus Christ."],
+   verse:"And the grace of our Lord was exceedingly abundant.",
+   changes:[]},
+  {issue:4, title:"I Am", sub:"Living from Who We Are in Christ", ready:false, version:"1", cover:"",
+   key:"I am who God says I am, so I live the way He says I live.",
+   about:[
+    "When someone asks who we are, we usually answer with a name, a town, a family or a job. Each answer is true, and each one tells only a little. The God who made us has given a greater answer.",
+    "This book opens what He says about us in Christ: a new creation, His children, citizens of heaven, heirs and more than conquerors. Every “I am” carries a “therefore” for the way we think, work and serve.",
+    "It is an invitation to say after our Father what He has said about us, and to live it at home, at work and wherever He sends us."],
+   verse:"“As He is, so are we in this world.” (1 John 4:17)",
+   changes:[]},
+  {issue:5, title:"Ever-Present Helper", sub:"The Person, Presence and Ministry of the Holy Spirit", ready:false, version:"1", cover:"",
+   key:"The Holy Spirit is God living in us, our Helper forever.",
+   about:[
+    "Who is the Holy Spirit, and what is it like to live with Him? Many of us have sung about Him, prayed for Him to come and wondered whether He stayed when the meeting ended. Jesus gave us a clear answer. The Helper would come, and He would never leave.",
+    "This book shows Him as the Word shows Him. He is a Person, fully God, who lives in us permanently. It follows God’s promise from the few in the Old Testament to every believer at Pentecost, and it shows how He teaches, leads, fills and empowers us in the middle of everyday life.",
+    "It is an invitation to stop waiting for Him and to enjoy Him: to talk with Him as a Friend, to follow His leading with confidence, and to let His life flow through us to others. The light is on, and He is at home in us."],
+   verse:"“That He may abide with you forever.”",
+   changes:[]},
+  {issue:6, title:"The Word", sub:"Building a Life Governed by the Word of God", ready:false, version:"1", cover:"",
+   key:"God’s Word is living and powerful, the final authority for our lives.",
+   about:[
+    "Who has the final say in our lives? Our feelings speak, the news speaks, and everyone we meet has an opinion. There is one voice that made the heavens and the earth, and what God has said is written in a book we can hold in our hands.",
+    "This book shows what the Word is and what it does. God breathed it out, it is full of Jesus, and it is settled forever in heaven. It shows how we receive the Word with joy, how it renews our minds and shapes our conduct, and how it builds a life that stands.",
+    "It is an invitation to open the Bible with fresh delight: to listen as God speaks, to keep His Word in our hearts, and to act on what He says. The power is in the Word. Our part is to receive it and let it work."],
+   verse:"“The word of our God stands forever.”",
+   changes:[]},
+  {issue:7, title:"Faith", sub:"Understanding and Living by the Principles of Biblical Faith", ready:false, version:"1", cover:"",
+   key:"Faith takes God at His Word and receives what He has promised.",
+   about:[
+    "What do we do with a promise from God between the moment we hear it and the moment we see it? Many of us fill that space with worry or effort, and wonder whether our faith is big enough.",
+    "This book shows what faith is and how it works. Faith is God’s gift to every believer, and it grows as we hear His Word. In these pages we walk with the men and women who took God at His Word, and we watch people receive from Jesus by faith.",
+    "It is an invitation to use the faith we already have: to believe what God has said, to speak it, to act on it, and to rest in what Christ has finished. The One who promised is faithful."],
+   verse:"“The just shall live by faith.”",
+   changes:[]},
+  {issue:8, title:"The Name of Jesus", sub:"Its Authority, Power and Practical Implications for the Believer", ready:false, version:"1", cover:"",
+   key:"The name is only as powerful on my lips as the Person is real in my life.",
+   about:[
+    "We speak the name of Jesus every day. We pray in it, sing it and call on it. What does this name carry, and what has God placed in our mouths by giving it to us?",
+    "This book shows the name above every name and the Person who bears it. It watches the name at work in Acts 3 and 4 and in our own praying and speaking. It shows the victory that is already ours in His name, and how we honor that name in all we say and do.",
+    "It is an invitation to know Jesus Himself and to speak His name with joy and quiet boldness, at home, at work and in prayer. The authority is His, entrusted to us. The power is God’s, working through us."],
+   verse:"“At the name of Jesus every knee should bow.”",
+   changes:[]},
+  {issue:9, title:"Praying the Word", sub:"Building a Life of Effective Prayer Through God’s Word and the Spirit", ready:false, version:"1", cover:"",
+   key:"We pray the Word, we pray in the Spirit, and we pray expecting.",
+   about:[
+    "Have you ever finished praying and wondered whether anyone was listening? Many sincere people love God and still find prayer heavy. They run out of words, or they feel that they have to begin again every day.",
+    "This book shows prayer as the Word shows it: fellowship with a Father who loves to hear us, and partnership with Him on earth. It teaches us to pray His promises, to pray in tongues step by step, to fast, to pray for others, and to rest in what we have already prayed.",
+    "It is an invitation to sit down with the Father as His own child. Bring His Word, lean on His Spirit, and give thanks, for He hears you."],
+   verse:"“We know that we have the petitions that we have asked of Him.”",
+   changes:[]},
+  {issue:10, title:"Living Proof", sub:"How the Fruit of the Spirit Shows Christ’s Life in Us", ready:false, version:"1", cover:"",
+   key:"Christ’s life in us becomes visible through us.",
+   about:[
+    "What do people learn about Jesus when they spend a week with us? They hear how we speak to one another. They see how we treat a stranger, and how we take the news that a friend has done well. Many of us have tried to become more patient, more kind and more joyful, and have wondered where it is all meant to come from.",
+    "This book opens the fruit of the Spirit as one life, the life of Christ in us, shown in nine ways: love, joy, peace, longsuffering, kindness, goodness, faithfulness, gentleness and self-control. It grows as we abide in Him, as grapes grow on a branch that is joined to the vine.",
+    "It is an invitation to stay at home in His love and to let His life be seen, in our homes, at our work and on our street. The people around us are already reading. May they read Christ in us."],
+   verse:"“By this My Father is glorified, that you bear much fruit.”",
+   changes:[]},
+  {issue:11, title:"Carry With You Words", sub:"The Power of Words, Speaking the Word and Resisting Contrary Words", ready:false, version:"1", cover:"",
+   key:"He has said, so we say: we carry His Word and speak it with faith.",
+   about:[
+    "What was the last thing you said to yourself today? Words come to us all day long, from a screen, a song, a friend or our own thoughts. Many of them pass unnoticed, and yet they shape what we expect and how we live. Which ones are worth keeping?",
+    "This book shows that God spoke first, and that what He has said about us is better than anything we would have dared to say about ourselves. It looks at the power of words, the words we receive, the Word we speak, and the way to answer contrary words with what God has said. The power is His, and our confidence rests in Him.",
+    "It is an invitation to fill our hearts with His Word and to take it everywhere: into the home, the workplace, the quiet of the night and every conversation. Pack it well, carry it with joy, and speak life wherever you go."],
+   verse:"“Let the redeemed of the LORD say so.”",
+   changes:[]},
+  {issue:12, title:"Resting in Christ", sub:"The Freedom of Living Beyond Life’s Pressures", ready:false, version:"1", cover:"",
+   key:"Life does not set our pace; Christ is our rest.",
+   about:[
+    "Many of us are tired in a way that sleep does not mend. We carry deadlines, bills and the expectations of others, and we tell ourselves that rest will come when things settle down.",
+    "This book opens the Scriptures to a rest that is already ours. Jesus has finished the work, and we enter His rest by believing. It is a rest we can live from at work, at home, in a storm and through the night, because it stands on His faithfulness and not on our effort.",
+    "It is an invitation to come to Jesus with everything in your hands. Read slowly, let Him lift what was never yours to carry, and begin tomorrow from His rest."],
+   verse:"“Come to Me, all you who labor and are heavy laden, and I will give you rest.”",
+   changes:[]},
+  {issue:13, title:"Adding to Your Faith", sub:"Growing in Christian Character and Spiritual Excellence", ready:false, version:"1", cover:"",
+   key:"By God’s grace we add to our faith, and Christ’s character is seen in us.",
+   about:[
+    "We have believed, and we are glad of it. But what comes next? Most of us would like to be more patient, more truthful and quicker to forgive, and many of us are tired of trying.",
+    "This book begins with what God has already given us: everything we need for life and godliness. On that foundation, Peter names seven good things to add to our faith, from virtue to love. Humility, integrity, courage, gratitude and forgiveness have their place here too, and each one makes the others richer.",
+    "It is an invitation to grow by grace, gladly and without pressure. Bring out what God has given you, add one good thing to another, and enjoy seeing how much has grown a year from now."],
+   verse:"“But grow in the grace and knowledge of our Lord and Savior Jesus Christ.”",
+   changes:[]},
+  {issue:14, title:"Singing the Word", sub:"Let the Word Shape the Songs We Sing", ready:false, version:"1", cover:"",
+   key:"We let God’s Word shape the songs we sing.",
+   about:[
+    "Which song is in your head today? A song can stay with us for sixty years. It goes to work with us, it wakes with us in the night, and all the while it is teaching us what to believe about God and about ourselves. So what are our songs saying?",
+    "This book listens to the singing in the Bible: a harp in a king’s palace, a choir in front of an army, two men in a prison at midnight, and God Himself rejoicing over His people with a song. It shows what our songs do, how to hold their words up to the light of Scripture, and how to mend a line, or write a new one, so that it says what God has said. The power is His; our songs express our faith in Him.",
+    "It is an invitation to sing with understanding and with joy, in church, at home and all along the road. Take up the songs you love, fill them with His Word, and let them stay."],
+   verse:"“I will sing to the LORD as long as I live.”",
+   changes:[]},
+  {issue:15, title:"Limitless Possibilities", sub:"Living Beyond Natural and Human Limitations in Christ", ready:false, version:"1", cover:"",
+   key:"Our possibilities are not limited by human ability.",
+   about:[
+    "Most people carry a quiet list of things that do not happen. Some of it came from science lessons, some from family history and some from one disappointing day, and it decides how large our prayers are.",
+    "This book opens the Bible, where the things on that list are happening. A sea opens, iron floats, and a fisherman walks on a lake. The God who did these things is our Father, and His life is in us. His Word stands above every limit, in our studies, our work, our families and our service.",
+    "It is an invitation to listen for His word, to rest our weight on it and to take the next step. The strength is His, and so is the glory."],
+   verse:"“For with God nothing will be impossible.”",
+   changes:[]},
+  {issue:16, title:"Perfect Perpetual Prosperity", sub:"Living in the Consciousness of Our Completeness in Christ", ready:false, version:"1", cover:"",
+   key:"Complete in Christ, prospering in all things.",
+   about:[
+    "What comes to mind when you hear the word “prosperity”? For many people it is money, and often it is the money they do not have. Yet a full purse cannot steady a heart, heal a friendship or fill a home with peace. Is there more, and does it last?",
+    "This book opens the Scriptures to a far larger word. In Christ we are complete, and God’s prosperity is His shalom reaching every area of our lives: spiritual, mental, emotional, physical, financial, vocational, social and environmental. It is perpetual because it rests on His grace, and what God gives, He does not take back.",
+    "It is an invitation to see yourself as God sees you, to say what He has said, and to live as an heir of all that is yours in Christ. Enjoy His goodness, let it flow to others, and watch your path grow brighter and brighter."],
+   verse:"“Let the LORD be magnified, Who has pleasure in the prosperity of His servant.”",
+   changes:[]},
+  {issue:17, title:"Complete in Him", sub:"Discovering Our Wholeness, Fulfillment and Purpose in Christ as Single Believers", ready:false, version:"1", cover:"",
+   key:"We are complete in Christ, and our lives are full of purpose in Him.",
+   about:[
+    "When does life begin? Many single believers have been told, kindly and often, that it begins at the wedding. Until then they are only waiting. Is something really missing?",
+    "This book opens the Word and finds that nothing is. All the fullness is in Christ, and we are in Him. It looks at the full, single lives of Jesus, Paul and Anna, and it brings our wholeness into ordinary days: friendship and purpose, purity and home, family questions, raising children, and the good desire to marry. It is for those who have never married, the widowed and the divorced.",
+    "It is an invitation to stop waiting for life and to enjoy the one we have. We are loved, we are called by name, and we are never alone. We can live today with joy, because we are already whole."],
+   verse:"“You are complete in Him.”",
+   changes:[]},
+  {issue:18, title:"Trusting, Not Trying", sub:"Walking in God’s Wisdom for Every Decision", ready:false, version:"1", cover:"",
+   key:"Trusting, not trying: God gives us wisdom for every decision.",
+   about:[
+    "Whom shall we marry? What shall we study? Is this the right job, the right partner in business, the right city? Many people answer by trying one thing and then the next, and they hope that something will fit before too many years have gone by.",
+    "God has not left us to navigate life alone. His wisdom is available to us, His Spirit guides us, and His Word gives us direction. This book shows how our Father leads His children. The choice of a husband or wife stands at the center of it, and study, work, money and the places where we live all come under the same kind hand.",
+    "It is an invitation to put down the ring of keys and to turn to the One who knows the door. As we trust Him, we can make decisions with confidence rather than fear, pressure or desperation."],
+   verse:"“And He shall direct your paths.”",
+   changes:[]},
+  {issue:19, title:"For Better For Best", sub:"A Marriage That Keeps Growing in God’s Best", ready:false, version:"1", cover:"",
+   key:"We did not marry only to stay together; we married to keep growing together, from better to best.",
+   about:[
+    "What if the happiest day of a marriage is still ahead of it? Many people have been told that the wedding is the summit, and that everything after it is a matter of holding on. God had more in mind than that when He brought the first bride to the first husband.",
+    "This book opens the Scriptures to marriage as He meant it: a covenant to enjoy, a friendship that keeps deepening, and a threefold cord with Christ at its center. Chapter by chapter it brings His design to the kitchen table: our words, our money, our romance and our prayers, with simple things for a couple to do together every week.",
+    "It is an invitation to choose each other again, gladly, in every season. Read it side by side. Laugh, talk, pray, and watch what God does with the two of you. The best is on its way."],
+   verse:"“This is my beloved, and this is my friend.”",
+   changes:[]},
+  {issue:20, title:"Kingdom Family", sub:"God’s Design for a Loving Home", ready:false, version:"1", cover:"",
+   key:"Our home is God’s idea; His Word orders it and His love runs it.",
+   about:[
+    "Who knows what our home is really like? It is the people who come in at the end of the day and leave their shoes at the door. We love them, and yet the days are full, the relatives have opinions, and somebody always seems to end up with all the dishes. What did God have in mind when He put us together?",
+    "This book walks through the whole house with an open Bible. It begins with the Father, who gave every family its name, and it finds a place at the table for everyone: grandparents and brothers and sisters, in-laws and house helps, couples hoping for children, and those who live alone. It goes out to the wider family, through busy weeks and stormy nights, and comes back to a home that worships, believes and welcomes.",
+    "It is an invitation to let Christ reign in our home, and to enjoy living there with Him. Whatever our household looks like, the Father thought of it with love, and there is always room at the door for one more pair of shoes."],
+   verse:"“As for me and my house, we will serve the LORD.”",
+   changes:[]},
+  {issue:21, title:"God’s Heritage", sub:"Raising Children in the Ways of God", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:22, title:"The Church", sub:"The Body of Christ and Our Place in It", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:23, title:"Grace to Give", sub:"The Joy of Generosity Without Pressure", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:24, title:"Beauty", sub:"All Things Are Working Together for Our Good", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:25, title:"Working for His Glory", sub:"Purpose, Excellence and Integrity in Our Daily Work", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:26, title:"Man, Machine and Eternity", sub:"Understanding Human Identity, Divine Purpose and Artificial Intelligence", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:27, title:"Visible Tangible Supernatural Manifestations", sub:"Living Beyond the Ordinary Through the Power of God", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:28, title:"The Spirit Speaks", sub:"The Gifts of Revelation and Utterance in Everyday Life", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:29, title:"Co-Ministers", sub:"Angels and Their Divine Assignments in the Life of the Believer", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:30, title:"Ambassadors for Christ", sub:"Living as Christ’s Representatives in Our Homes, Workplaces and World", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:31, title:"Health and Immortality", sub:"Living by the Life of God in This Present World", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]},
+  {issue:32, title:"The Blessed Hope", sub:"The Return of Christ, the Resurrection and Our Eternal Inheritance", ready:false, version:"1", cover:"",
+   key:"", about:[], verse:"",
+   changes:[]}
 ];
 // ==========================
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const file = (b,ext) => encodeURI(`${b.title} v${b.version}.${ext}`);
 const cover = b => b.cover ? `<img class="cover" src="${encodeURI(b.cover)}" alt="Cover of ${b.title}">` : `<div class="cover">${b.title}</div>`;
-const status = b => b.ready ? `Issue 1 · Version ${b.version}` : "Coming soon";
+const status = b => b.ready ? `Issue ${b.issue} · Version ${b.version}` : "Coming soon";
 const btn = (label,href,on,extra="") => on ? `<a class="btn" href="${href}" ${extra}>${label}</a>` : `<span class="btn off">${label}</span>`;
 function render(){
   const app = document.getElementById("app");
@@ -62,7 +247,8 @@ function render(){
     return;
   }
   app.innerHTML = `<p><a href="#">&larr; All books</a></p><div class="detail">${cover(b)}<div>
-    <h2>${b.title}</h2><p><em>${b.sub}</em></p><p>${status(b)}</p>${b.about?`<p>${b.about}</p>`:""}
+    <h2>${b.title}</h2><p><em>${b.sub}</em></p><p>${status(b)}</p>${b.key?`<p class="key">${b.key}</p>`:""}
+    ${b.about.map(p=>`<p>${p}</p>`).join("")}${b.verse?`<p class="verse">${b.verse}</p>`:""}
     ${btn("Read online",file(b,"pdf"),b.ready,'target="_blank"')}
     ${btn("Download PDF",file(b,"pdf"),b.ready,"download")}
     ${btn("Download EPUB",file(b,"epub"),b.ready,"download")}
