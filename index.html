@@ -31,7 +31,7 @@ footer{text-align:center;color:var(--soft);padding:32px 16px;font-size:.9rem}
 <footer>Readers' comments are welcome. Books may be revised, so check the version.</footer>
 <script>
 // ===== EDIT HERE ONLY =====
-const COMMENT_FORM = "";   // paste the Google Form link between the quotes
+const COMMENT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLScunf_2FBCmOE8svma82nipkoAEIRHfdriFagBWiNjakAmOXQ/viewform?usp=pp_url&entry.1839005616=BOOKNAME&entry.110254687=VERSIONNO";
 const BOOKS = [
   // To release a book: upload "Title v1.pdf", "Title v1.epub" and "Title.jpg" beside this file,
   // then set ready:true and cover:"Title.jpg".
@@ -66,7 +66,7 @@ function render(){
     ${btn("Read online",file(b,"pdf"),b.ready,'target="_blank"')}
     ${btn("Download PDF",file(b,"pdf"),b.ready,"download")}
     ${btn("Download EPUB",file(b,"epub"),b.ready,"download")}
-    ${btn("Send a comment",COMMENT_FORM,!!COMMENT_FORM,'target="_blank" rel="noopener"')}
+    ${btn("Send a comment",COMMENT_FORM.replace("BOOKNAME",encodeURIComponent(b.title)).replace("VERSIONNO",encodeURIComponent(b.version)),b.ready && !!COMMENT_FORM,'target="_blank" rel="noopener"')}
     <h3>What changed</h3>
     ${b.changes.length ? `<ul>${b.changes.map(c=>`<li>${c}</li>`).join("")}</ul>` : "<p>No changes yet.</p>"}
   </div></div>`;
